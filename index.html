@@ -1,0 +1,217 @@
+<!doctype html>
+
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Student Registration Form</title>
+  <style>
+    :root{
+      --bg:#f4f7fb;
+      --card:#ffffff;
+      --accent:#3b82f6;
+      --muted:#6b7280;
+      --radius:12px;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  background:linear-gradient(180deg,var(--bg),#eef2ff);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:24px;
+  color:#0f172a;
+}
+
+.container{
+  width:100%;
+  max-width:880px;
+  background:var(--card);
+  border-radius:var(--radius);
+  box-shadow:0 8px 30px rgba(2,6,23,0.08);
+  padding:28px;
+  display:grid;
+  grid-template-columns:1fr 380px;
+  gap:20px;
+}
+
+@media (max-width:880px){
+  .container{grid-template-columns:1fr; padding:20px}
+}
+
+h1{margin:0 0 8px; font-size:20px}
+p.lead{margin:0 0 18px; color:var(--muted); font-size:14px}
+
+form{display:flex; flex-direction:column; gap:14px}
+
+.field{display:flex; flex-direction:column}
+label{font-size:13px; margin-bottom:6px}
+input[type="text"], input[type="number"], input[type="date"], input[type="tel"], select{
+  padding:10px 12px; border-radius:10px; border:1px solid #e6e9ef; outline:none; font-size:14px;
+  background:#fff;
+  transition:box-shadow .15s, border-color .15s;
+}
+input:focus, select:focus{border-color:var(--accent); box-shadow:0 4px 18px rgba(59,130,246,0.12)}
+
+.row{display:flex; gap:12px}
+.row .field{flex:1}
+
+.card-side{
+  background:linear-gradient(180deg,#fbfdff,#f8fbff);
+  border-radius:10px; padding:18px; display:flex; flex-direction:column; gap:10px; align-items:flex-start;
+}
+
+.help{font-size:13px; color:var(--muted)}
+
+.btn{
+  display:inline-block; padding:10px 14px; border-radius:10px; background:var(--accent); color:#fff; border:none; font-weight:600; cursor:pointer; font-size:14px;
+  box-shadow:0 6px 18px rgba(59,130,246,0.18)
+}
+.btn.secondary{background:#fff; color:var(--accent); border:1px solid #e6e9ef; box-shadow:none}
+
+.small{font-size:13px}
+
+.success{
+  display:none; padding:12px; border-radius:8px; background:#ecfdf5; color:#065f46; border:1px solid #bbf7d0; font-weight:600;
+}
+
+/* minor form layout */
+.emergency-group{display:flex; flex-direction:column; gap:10px}
+.footer-note{font-size:12px; color:var(--muted)}
+
+  </style>
+</head>
+<body>
+  <div class="container">
+    <section>
+      <h1>Student Registration</h1>
+      <p class="lead">Fill out the form below. Fields marked with * are required.</p><form id="regForm" novalidate>
+    <div class="row">
+      <div class="field">
+        <label for="fullname">Full name *</label>
+        <input id="fullname" name="fullname" type="text" placeholder="Juan Dela Cruz" required>
+      </div>
+      <div class="field">
+        <label for="age">Age *</label>
+        <input id="age" name="age" type="number" min="0" max="120" placeholder="18" required>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="field">
+        <label for="birthdate">Birthdate *</label>
+        <input id="birthdate" name="birthdate" type="date" required>
+      </div>
+      <div class="field">
+        <label for="course">Course *</label>
+        <select id="course" name="course" required>
+          <option value="">Choose course</option>
+          <option>BS Computer Science</option>
+          <option>BS Information Technology</option>
+          <option>BS Engineering</option>
+          <option>BA</option>
+          <option>BEd</option>
+          <option value="other">Other</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="field" id="otherCourseWrap" style="display:none">
+      <label for="otherCourse">If Other, specify</label>
+      <input id="otherCourse" name="otherCourse" type="text" placeholder="Type your course">
+    </div>
+
+    <hr>
+
+    <div>
+      <h2 style="font-size:15px; margin:0 0 8px">Emergency Contact</h2>
+      <p class="help">Provide a contact person we can reach in case of emergency.</p>
+
+      <div class="emergency-group">
+        <div class="field">
+          <label for="emName">Contact name *</label>
+          <input id="emName" name="emName" type="text" placeholder="Maria Santos" required>
+        </div>
+
+        <div class="field">
+          <label for="emPhone">Mobile number *</label>
+          <input id="emPhone" name="emPhone" type="tel" placeholder="09171234567" pattern="^\d{10,15}$" required>
+          <div class="small help">Enter numbers only (10–15 digits).</div>
+        </div>
+      </div>
+    </div>
+
+    <div style="display:flex; gap:12px; margin-top:6px">
+      <button type="submit" class="btn">Submit</button>
+      <button type="reset" class="btn secondary">Reset</button>
+    </div>
+
+    <div id="success" class="success">Registration submitted successfully.</div>
+  </form>
+
+</section>
+
+<aside class="card-side">
+  <strong>Instructions</strong>
+  <div class="help small">Please double-check your entries before submitting. The form validates required fields and mobile number format.</div>
+
+  <div style="margin-top:8px">
+    <div class="small"><strong>Notes</strong></div>
+    <ul style="margin:8px 0 0 18px; padding:0; color:var(--muted);">
+      <li>Use the date picker for birthdate.</li>
+      <li>If "Other" course selected, provide course name in the field that appears.</li>
+      <li>Mobile number should be digits only (no spaces or dashes).</li>
+    </ul>
+  </div>
+
+  <div style="margin-top:auto; width:100%">
+    <div class="small footer-note">This is a static form — if you want submissions saved to a server, I can add a script to POST the data or wire it to Google Forms / Google Sheets.</div>
+  </div>
+</aside>
+
+  </div>  <script>
+    const course = document.getElementById('course');
+    const otherWrap = document.getElementById('otherCourseWrap');
+    course.addEventListener('change', ()=>{
+      otherWrap.style.display = course.value === 'other' ? 'block' : 'none';
+    });
+
+    const form = document.getElementById('regForm');
+    const success = document.getElementById('success');
+
+    form.addEventListener('submit', (e)=>{
+      e.preventDefault();
+      // basic HTML5 validity check
+      if(!form.checkValidity()){
+        form.reportValidity();
+        return;
+      }
+
+      // gather values (for demonstration) - replace with actual POST if needed
+      const data = {
+        fullname: form.fullname.value.trim(),
+        age: form.age.value,
+        birthdate: form.birthdate.value,
+        course: form.course.value === 'other' ? form.otherCourse.value.trim() : form.course.value,
+        emergency: {
+          name: form.emName.value.trim(),
+          mobile: form.emPhone.value.trim()
+        }
+      };
+
+      console.log('Registration data:', data);
+
+      // show confirmation
+      success.style.display = 'block';
+
+      // optionally clear the form after showing success
+      setTimeout(()=>{
+        success.style.display = 'none';
+        form.reset();
+        otherWrap.style.display = 'none';
+      }, 2200);
+    });
+  </script></body>
+</html>
